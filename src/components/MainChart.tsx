@@ -5,8 +5,16 @@ interface MainChartProps {
   candles: Candle[]
 }
 
-function fmt(ts: number) {
-  const d = new Date(ts * 1000)
+function fmt(ts: number | string) {
+  let d: Date
+  if (typeof ts === 'string') {
+    d = new Date(ts)
+  } else if (ts > 1e12) {
+    d = new Date(ts)
+  } else {
+    d = new Date(ts * 1000)
+  }
+  if (isNaN(d.getTime())) return ''
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
 
