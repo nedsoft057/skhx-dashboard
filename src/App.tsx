@@ -336,7 +336,7 @@ function AnalyticsPage({ candles, spcxCandles, cbrsCandles, stats }: any) {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
                 <XAxis dataKey="time" tick={{ fill: 'rgba(255,255,255,0.25)', fontSize: 9 }} axisLine={false} tickLine={false} interval="preserveStartEnd" />
                 <YAxis tick={{ fill: 'rgba(255,255,255,0.25)', fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={v=>`$${v.toFixed(0)}`} width={45} />
-                <Tooltip contentStyle={{ background: 'rgba(10,10,10,0.92)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, fontSize: 11 }} itemStyle={{ color: '#e8702a' }} formatter={(v:number)=>[`$${v.toFixed(4)}`,'Close']} />
+                <Tooltip contentStyle={{ background: 'rgba(10,10,10,0.92)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, fontSize: 11 }} itemStyle={{ color: '#e8702a' }} formatter={(v:any)=>[`${Number(v).toFixed(4)}`,'Close']} />
                 <Area type="monotone" dataKey="close" stroke="#e8702a" strokeWidth={2} fill="url(#aG)" dot={false} isAnimationActive={false} />
               </AreaChart>
             </ResponsiveContainer>
@@ -351,7 +351,7 @@ function AnalyticsPage({ candles, spcxCandles, cbrsCandles, stats }: any) {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
                 <XAxis dataKey="time" tick={{ fill: 'rgba(255,255,255,0.25)', fontSize: 9 }} axisLine={false} tickLine={false} interval="preserveStartEnd" />
                 <YAxis tick={{ fill: 'rgba(255,255,255,0.25)', fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={v=>`$${v.toFixed(0)}`} width={45} />
-                <Tooltip contentStyle={{ background: 'rgba(10,10,10,0.92)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, fontSize: 11 }} itemStyle={{ color: '#4ade80' }} formatter={(v:number)=>[`$${v.toFixed(4)}`,'Close']} />
+                <Tooltip contentStyle={{ background: 'rgba(10,10,10,0.92)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, fontSize: 11 }} itemStyle={{ color: '#4ade80' }} formatter={(v:any)=>[`${Number(v).toFixed(4)}`,'Close']} />
                 <Area type="monotone" dataKey="value" stroke="#4ade80" strokeWidth={2} fill="url(#bG)" dot={false} isAnimationActive={false} />
               </AreaChart>
             </ResponsiveContainer>
@@ -366,7 +366,7 @@ function AnalyticsPage({ candles, spcxCandles, cbrsCandles, stats }: any) {
                 <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" vertical={false} />
                 <XAxis dataKey="time" tick={{ fill: 'rgba(255,255,255,0.25)', fontSize: 9 }} axisLine={false} tickLine={false} interval="preserveStartEnd" />
                 <YAxis tick={{ fill: 'rgba(255,255,255,0.25)', fontSize: 9 }} axisLine={false} tickLine={false} tickFormatter={v=>`$${v.toFixed(0)}`} width={45} />
-                <Tooltip contentStyle={{ background: 'rgba(10,10,10,0.92)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, fontSize: 11 }} itemStyle={{ color: '#60a5fa' }} formatter={(v:number)=>[`$${v.toFixed(4)}`,'Close']} />
+                <Tooltip contentStyle={{ background: 'rgba(10,10,10,0.92)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 10, fontSize: 11 }} itemStyle={{ color: '#60a5fa' }} formatter={(v:any)=>[`${Number(v).toFixed(4)}`,'Close']} />
                 <Area type="monotone" dataKey="value" stroke="#60a5fa" strokeWidth={2} fill="url(#cG)" dot={false} isAnimationActive={false} />
               </AreaChart>
             </ResponsiveContainer>
