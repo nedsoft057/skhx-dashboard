@@ -12,8 +12,17 @@ const BG = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j
 
 type Tab = 'pre-ipo' | 'perps' | 'analytics' | 'docs'
 
-function fmt(ts: number) {
-  return new Date(ts * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+function fmt(ts: number | string) {
+  let d: Date
+  if (typeof ts === 'string') {
+    d = new Date(ts)
+  } else if (ts > 1e12) {
+    d = new Date(ts)
+  } else {
+    d = new Date(ts * 1000)
+  }
+  if (isNaN(d.getTime())) return ''
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
 function fmtPrice(n: number) { return `$${n.toFixed(2)}` }
 function fmtBig(n: number) {
